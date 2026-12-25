@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam dpi 135
+skinparam maxMessageSize 220
+left to right direction
+actor "Пользователь" as User
+actor "ОС / системный таймер" as OS
+rectangle "Мобильное приложение-будильник" {
+ usecase "Создать будильник" as Create
+ usecase "Проверить настройки" as Validate
+ usecase "Выбрать свою мелодию" as Melody
+ usecase "Изменить будильник" as Edit
+ usecase "Включить будильник" as Enable
+ usecase "Выключить будильник" as Disable
+ usecase "Получить сигнал" as Ring
+ usecase "Отложить сигнал на 5 минут" as Snooze
+ usecase "Остановить текущий сигнал" as Stop
+ usecase "Удалить будильник" as Delete
+}
+User -- Create
+User -- Edit
+User -- Enable
+User -- Disable
+User -- Ring
+User -- Snooze
+User -- Stop
+User -- Delete
+OS -- Ring
+OS -- Enable
+OS -- Snooze
+Create ..> Validate : <<include>>
+Edit ..> Validate : <<include>>
+Melody ..> Create : <<extend>>\n[выбрана своя мелодия]\nточка: настройка звука
+Snooze ..> Ring : <<extend>>\n[пользователь просит отложить]\nточка: управление звонком
+note bottom of Ring
+Системный таймер — внешняя роль.
+Откладывание разрешено только при звонке;
+отказы описаны последующими моделями.
+end note
+@enduml

@@ -1,0 +1,50 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam dpi 135
+skinparam maxMessageSize 220
+class "СервисБудильников" as Service {
+ - репозиторий: РепозиторийБудильников
+ - планировщик: Планировщик
+ - звук: Звук
+ + создать(настройки): Результат
+ + отложить(id): Результат
+ + повторить(id): Результат
+ + отменить(id): void
+}
+class "РепозиторийБудильников" as Repo {
+ - путьБД: String
+ - версияСхемы: int
+ - таймаутМс: int
+ + сохранить(будильник): Результат
+ + найти(id): Будильник
+ + обновитьСостояние(id, состояние): void
+}
+class "Планировщик" as Scheduler {
+ - поставщикОС: String
+ - точныеСигналыРазрешены: boolean
+ - версияAPI: int
+ + зарегистрировать(id, срок): Результат
+ + отменить(id): Результат
+}
+class "Звук" as Sound {
+ - громкость: int
+ - текущаяМелодия: URI
+ - воспроизводится: boolean
+ + воспроизвести(uri): Результат
+ + остановить(): void
+}
+class "Будильник" as Alarm
+Service --> Repo
+Service --> Scheduler
+Service --> Sound
+Repo --> Alarm : хранит
+note bottom
+Дополнение модели занятия 4: сервис координирует,
+репозиторий хранит, адаптеры обращаются к ОС.
+Будильник здесь — ссылка на предметную модель,
+его атрибуты не дублируются.
+end note
+@enduml

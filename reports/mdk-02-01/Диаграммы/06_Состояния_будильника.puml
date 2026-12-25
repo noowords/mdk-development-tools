@@ -1,0 +1,46 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam dpi 135
+skinparam maxMessageSize 220
+hide empty description
+state "Отключён" as Off
+state "Планируется" as Planning
+state "Активен" as Active {
+ state "Ожидает" as Waiting
+ state "Запуск звука" as Starting
+ state "Звонит" as Ringing
+ [*] --> Waiting
+ Waiting --> Starting : наступилоВремя / потребитьРасписание(); воспроизвести()
+ Starting --> Ringing : звукЗапущен
+ Starting --> SoundError : звукНедоступен / показатьНетЗвука()
+ Ringing : exit / остановитьЗвук()
+ Ringing : отложить [!разрешено] / объяснитьЗапрет()
+ Ringing --> Planning : отложить [разрешено] / причина := Откладывание
+ Ringing --> Off : остановить [одноразовый]
+ Ringing --> Planning : остановить [повторяемый] / причина := СледующийПоПравилу
+}
+state "Ошибка планирования" as Error
+state "Ошибка звука" as SoundError
+[*] --> Off
+Off --> Off : включить [!времяЗадано] / показатьОшибкуВремени()
+Off --> Planning : включить [времяЗадано] / причина := ПоПравилу
+Planning : entry / вычислитьСрок(причина); запроситьРегистрацию()
+Planning --> Waiting : регистрацияПодтверждена / сохранитьРасписание(); показатьСрок()
+Planning --> Error : регистрацияОтклонена / показатьНеНазначен()
+Error --> Planning : повторить
+Error --> Off : отменить / показатьОтключён()
+Waiting --> Off : выключить / отменитьРасписание()
+Ringing --> Off : выключить
+SoundError --> Off : выключить
+SoundError --> Starting : повторитьЗвук / воспроизвести()
+note bottom of Planning
+Для причины Откладывание срок = время новой попытки + 5 минут.
+Ожидает допустимо исключительно после подтверждения.
+Во время запроса звук выключен; ответа ждём в Планируется.
+Отмена зарегистрированного события вне сценария
+считается подтверждённой адаптером ОС.
+end note
+@enduml

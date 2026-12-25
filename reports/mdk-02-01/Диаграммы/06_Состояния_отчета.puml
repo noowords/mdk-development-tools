@@ -1,0 +1,30 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam dpi 135
+skinparam maxMessageSize 220
+hide empty description
+state "Не сформирован" as Empty
+state "Формируется" as Building
+state "Готов" as Ready
+state "Ошибка" as Error
+[*] --> Empty
+Empty --> Building : сформировать [периодКорректен] / запроситьОперации()
+Building --> Ready : расчётЗавершён / сохранитьИтог()
+Building --> Error : сбойРасчёта / показатьОшибку()
+Building --> Empty : отменить / прекратитьРасчёт()
+Ready --> Building : сформировать [периодКорректен] / начатьНовуюВерсию()
+Error --> Building : повторить [периодКорректен] / запроситьОперации()
+Error --> Empty : отменить / очиститьОшибку()
+Ready : экспорт [выбранФормат] / экспортироватьСнимок()
+Ready : экспортЗавершён / сообщитьПутьФайла()
+Ready : ошибкаЭкспорта / показатьОшибкуФайла()
+note bottom of Ready
+Экспорт не меняет готовый неизменяемый отчёт.
+Состояние Экспортируется не требуется: независимая операция.
+Отчёт без операций в этой расширенной модели не создаётся:
+до запуска расчёта форма сообщает об отсутствии данных.
+end note
+@enduml

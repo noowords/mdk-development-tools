@@ -1,0 +1,187 @@
+{
+  "scope": "Проверка модели; не запуск приложения и не полная семантика PlantUML",
+  "source": "Диаграммы\\06_Состояния_будильника.puml",
+  "source_sha256": "16c25f16091e3215aca332c1cf7e41dc10d87a20fe1f2e7348d4c7723099c579",
+  "method": "Переходы извлечены из PlantUML; время, звук и расписание интерпретируются ограниченным учебным драйвером. Guards проверены для выбранных сценариев.",
+  "results": [
+    {
+      "id": "TC01",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "Ringing --отложить--> Planning",
+        "запрос срока 2026-12-25T07:05:00",
+        "Planning --регистрацияПодтверждена--> Waiting"
+      ],
+      "final_state": "Waiting",
+      "sound": false,
+      "requested_times": [
+        "2026-12-25T07:05:00"
+      ],
+      "registered_times": [
+        "2026-12-25T07:05:00"
+      ],
+      "discrepancy": null
+    },
+    {
+      "id": "TC02",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "отложить[!разрешено]: внутренняя реакция, звонок сохранён"
+      ],
+      "final_state": "Ringing",
+      "sound": true,
+      "requested_times": [],
+      "registered_times": [],
+      "discrepancy": null
+    },
+    {
+      "id": "TC03",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "Ringing --отложить--> Planning",
+        "запрос срока 2026-12-25T07:05:00",
+        "Planning --регистрацияОтклонена--> Error",
+        "Error --отменить--> Off"
+      ],
+      "final_state": "Off",
+      "sound": false,
+      "requested_times": [
+        "2026-12-25T07:05:00"
+      ],
+      "registered_times": [],
+      "discrepancy": null
+    },
+    {
+      "id": "TC04",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "Ringing --отложить--> Planning",
+        "запрос срока 2026-12-25T07:05:00",
+        "Planning --регистрацияОтклонена--> Error",
+        "Error --повторить--> Planning",
+        "запрос срока 2026-12-25T07:06:30",
+        "Planning --регистрацияПодтверждена--> Waiting"
+      ],
+      "final_state": "Waiting",
+      "sound": false,
+      "requested_times": [
+        "2026-12-25T07:05:00",
+        "2026-12-25T07:06:30"
+      ],
+      "registered_times": [
+        "2026-12-25T07:06:30"
+      ],
+      "discrepancy": null
+    },
+    {
+      "id": "TC05",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "Ringing --отложить--> Planning",
+        "запрос срока 2026-12-25T07:05:00",
+        "Planning --регистрацияОтклонена--> Error",
+        "Error --повторить--> Planning",
+        "запрос срока 2026-12-25T07:06:30",
+        "Planning --регистрацияОтклонена--> Error",
+        "Error --отменить--> Off"
+      ],
+      "final_state": "Off",
+      "sound": false,
+      "requested_times": [
+        "2026-12-25T07:05:00",
+        "2026-12-25T07:06:30"
+      ],
+      "registered_times": [],
+      "discrepancy": null
+    },
+    {
+      "id": "TC06",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "Ringing --отложить--> Planning",
+        "запрос срока 2026-12-25T07:05:00",
+        "до ответа: Планируется; звук выключен; Ожидает/успех отсутствуют",
+        "Planning --регистрацияПодтверждена--> Waiting"
+      ],
+      "final_state": "Waiting",
+      "sound": false,
+      "requested_times": [
+        "2026-12-25T07:05:00"
+      ],
+      "registered_times": [
+        "2026-12-25T07:05:00"
+      ],
+      "discrepancy": null
+    },
+    {
+      "id": "TC07",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "Ringing --отложить--> Planning",
+        "запрос срока 2026-12-26T00:03:00",
+        "Planning --регистрацияПодтверждена--> Waiting"
+      ],
+      "final_state": "Waiting",
+      "sound": false,
+      "requested_times": [
+        "2026-12-26T00:03:00"
+      ],
+      "registered_times": [
+        "2026-12-26T00:03:00"
+      ],
+      "discrepancy": null
+    },
+    {
+      "id": "TC08",
+      "environment": "Трассировка переходов PlantUML интерпретатором модели",
+      "status": "Пройдено по модели",
+      "route": [
+        "Ringing; звук включён; будущего события нет",
+        "Ringing --отложить--> Planning",
+        "запрос срока 2026-12-26T00:03:00",
+        "Planning --регистрацияОтклонена--> Error",
+        "Error --повторить--> Planning",
+        "запрос срока 2026-12-26T00:04:30",
+        "Planning --регистрацияПодтверждена--> Waiting"
+      ],
+      "final_state": "Waiting",
+      "sound": false,
+      "requested_times": [
+        "2026-12-26T00:03:00",
+        "2026-12-26T00:04:30"
+      ],
+      "registered_times": [
+        "2026-12-26T00:04:30"
+      ],
+      "discrepancy": null
+    },
+    {
+      "id": "TC09",
+      "status": "Пройдено в предложенном расширении модели",
+      "environment": "Статическая проверка отсутствующего перехода; UI не реализован",
+      "route": [
+        "Ringing",
+        "переход повторить отсутствует; предложенное правило: игнорировать команду"
+      ],
+      "final_state": "Ringing",
+      "sound": true,
+      "requested_times": [],
+      "registered_times": [],
+      "discrepancy": null
+    }
+  ]
+}

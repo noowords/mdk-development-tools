@@ -1,0 +1,47 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam dpi 135
+skinparam maxMessageSize 220
+left to right direction
+class "Будильник" as Alarm {
+ - id: UUID
+ - время: LocalTime
+ - состояние: СостояниеБудильника
+ - откладываниеРазрешено: boolean
+ + проверитьНастройки(): Ошибки
+ + разрешеноОтложить(): boolean
+ + установитьСостояние(новое): void
+}
+class "ПравилоПовтора" as Rule {
+ - id: UUID
+ - дниНедели: Set<DayOfWeek>
+ - часовойПояс: ZoneId
+ + следующийСрок(после): Instant
+ + одноразовое(): boolean
+}
+class "Мелодия" as Melody {
+ - id: UUID
+ - название: String
+ - uri: String
+ + доступна(): boolean
+}
+class "Расписание" as Schedule {
+ - id: UUID
+ - срок: Instant
+ - внешнийИдентификатор: String
+ + подтвердить(внешнийId): void
+ + актуально(сейчас): boolean
+}
+Alarm "1" *-- "1" Rule : правило
+Alarm "0..*" --> "1" Melody : выбранная мелодия
+Alarm "1" *-- "0..1" Schedule : ближайшее событие
+note bottom of Alarm
+Каждое правило принадлежит одному будильнику.
+Мелодия может использоваться многими будильниками.
+Расписание — подтверждённое ближайшее событие,
+а не вся внешняя служба ОС; при звонке оно потреблено.
+end note
+@enduml
